@@ -1,0 +1,22 @@
+# Regis roadmap process: fix every problem of the Regis roadmap whose priority
+# score reaches the score the developer aims for, in one PR. Problems that are
+# false positives are reported to Regis first, and Regis's verdict is a review.
+steps:
+  - id: roadmap
+    agent: roadmap # reads the roadmap through the Regis MCP, gives the mean score, asks the target
+  - id: selection-validation
+    human: approve
+  - id: plan
+    agent: regis-planner # each selected problem: to fix, or to report as a false positive
+  - id: plan-validation
+    human: approve
+  - id: fix
+    agent: regis-fixer # false positives reported first, then one unit test and one fix per bug
+  - id: control
+    script: .factory/control.sh
+    on_fail: fix
+  - id: reviews
+    reviews: reviews.yaml # includes Regis's verdict on the reported false positives
+    on_fail: fix
+  - id: pr
+    agent: pr
