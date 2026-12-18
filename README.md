@@ -13,7 +13,7 @@ A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-fact
 Needs the Regis MCP connected in Claude Code.
 
 ```bash
-factory add-workflow <git URL of this repo>
+factory add-workflow https://github.com/Better-call-Regis/factory-workflow-regis.git
 ```
 
 Then, in Claude Code: `/factory workflow regis "Fix the Regis roadmap"`.
