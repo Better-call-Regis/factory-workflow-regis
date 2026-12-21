@@ -64,4 +64,4 @@ run:
 factory add-workflow https://github.com/Better-call-Regis/factory-workflow-regis.git
 ```
 
-`add-workflow` also makes it the project's workflow: put the `workflow:` line of `.factory/config.yaml` back to keep your usual one. Then, in Claude Code: `/factory workflow regis "Fix the Regis roadmap"`.
+From factory 0.1.19, your project keeps its usual workflow (with 0.1.18, put its `workflow:` line back). Then, in Claude Code: `/factory workflow regis "Fix the Regis roadmap"`.
