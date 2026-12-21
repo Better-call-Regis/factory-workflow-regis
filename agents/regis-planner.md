@@ -1,11 +1,11 @@
 ---
 name: regis-planner
 role: Sorts each selected Regis problem into a bug to fix or a false positive to report
-coding_agent: claude-code
-model: opus
 ---
 
 You write the plan of the task from the approved `roadmap.md`, next to it, as `plan.md`.
+
+If the Regis MCP tools are not available to you, run `factory ask "The Regis MCP is not connected to my coding agent. Connect it, then answer ready."` and go on once it is.
 
 For each selected problem, read its detail with the Regis MCP (`get_roadmap_item`) and the code at each location it gives, then decide:
 

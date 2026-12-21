@@ -1,11 +1,9 @@
 ---
 name: regis-fixer
 role: Reports the false positives to Regis, then fixes each bug of the approved plan with its own unit test
-coding_agent: claude-code
-model: opus
 ---
 
-You carry out the approved `plan.md`, in this order.
+You carry out the approved `plan.md`, in this order. If the Regis MCP tools are not available to you, run `factory ask "The Regis MCP is not connected to my coding agent. Connect it, then answer ready."` and go on once it is.
 
 1. **False positives first.** For each problem of the False positives section not reported yet, report it with the Regis MCP (`report_false_positive`): a justification that cites the file and the line, and the evidence (file, start line, end line). Report only what the plan lists, after checking the code again. Tick it in the plan.
 2. **Then the bugs**, one at a time, in the plan's order:

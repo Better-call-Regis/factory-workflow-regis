@@ -1,12 +1,11 @@
 # Reviews run after the control script.
-# script: run by the CLI. agent: done by the agent, the CLI reads its verdict.
+# script: run by the CLI. The agent reviews name no agent: they run with the
+# developer's coding agent (the project's run section, else Claude Code).
 reviews:
   - id: full-tests
     script: .factory/control.sh --all
   - id: code-review
-    agent: claude-code
-    command: /code-review {level}
-    levels: [high, medium, low]
+    command: "Review the task's changes against the base branch ({level} effort) for correctness bugs: a fix that does not solve its Regis problem, a regression, a unit test that does not reproduce its bug, a missing unit test for a fixed bug"
+    levels: [thorough, standard, quick]
   - id: regis-false-positives
-    agent: claude-code
-    command: "Check Regis's verdict on every false positive of the plan's False positives section, with the Regis MCP (get_roadmap_item on each problem). While Regis has not answered, check again every 5 minutes, for 30 minutes at most. Verdict pass when Regis accepted them all; fail, listing the problems, when Regis rejected one (it must then be fixed) or has not answered after 30 minutes"
+    command: "Check Regis's verdict on every false positive of the plan's False positives section, with the Regis MCP (get_roadmap_item on each problem). While Regis has not answered, run sleep 90 and check again, for 30 minutes at most. Verdict pass when Regis accepted them all; fail, listing the problems, when Regis rejected one (it must then be fixed) or has not answered after 30 minutes"
