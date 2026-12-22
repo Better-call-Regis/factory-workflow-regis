@@ -48,7 +48,7 @@ A [Local Software Factory](https://github.com/Better-call-Regis/ai-software-fact
 
 ## Requirements
 
-- factory 0.1.18 or later.
+- [factory](https://github.com/Better-call-Regis/ai-software-factory) 0.1.21 or later (`factory update`).
 - The Regis MCP connected to the coding agent that runs the steps.
 
 The workflow names no coding agent and no model: its steps and reviews run with yours. Without a `run` section in `.factory/config.yaml`, that is Claude Code with its default model; to use another one:
@@ -60,8 +60,10 @@ run:
 
 ## Use it
 
-```bash
-factory add-workflow https://github.com/Better-call-Regis/factory-workflow-regis.git
+In Claude Code, from your project:
+
+```
+/factory workflow regis "Fix the Regis roadmap"
 ```
 
-From factory 0.1.19, your project keeps its usual workflow (with 0.1.18, put its `workflow:` line back). Then, in Claude Code: `/factory workflow regis "Fix the Regis roadmap"`.
+There is nothing to install first: factory downloads the workflow at its first use. Your project keeps its usual workflow.
